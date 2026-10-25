@@ -1,0 +1,26 @@
+{
+  "author": "Pat Robinson",
+  "assets": [
+    {
+      "output": "plumbing-film.mp4",
+      "source": "home-service-motion/plumber/media/acme-plumbing-motion-test-05.mp4",
+      "sha256": "0cadfc02faab6ec91f6762d6be851f44295d85553deb0c38502e33040ec7ee37"
+    },
+    {
+      "output": "photography-film.mp4",
+      "source": "home-service-motion/photographer/media/acme-photography-motion-test-02.mp4",
+      "sha256": "75f4809d117d1221e3ad47edf000fa71d5cd6140f69d050de229254d8c51e54a"
+    },
+    {
+      "output": "photography-still.jpg",
+      "source": "home-service-motion/photographer/media/hero-photograph.jpg",
+      "sha256": "17cf7525aae0756521c8849922fab356452203d3ec6d98171fc1dcdf869c6fbb"
+    }
+  ],
+  "notes": [
+    "Original generated motion concepts. No newly purchased generation.",
+    "Both films copied without edits. Plumbing close-up nut differs in height from the wide shot.",
+    "Photography still and website reveal are authored concept imagery, not client photographs.",
+    "Instrument fonts supplied with OFL notices."
+  ]
+}

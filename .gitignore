@@ -1,0 +1,6 @@
+node_modules/
+private/enquiries/
+work/
+.env
+.env.*
+.DS_Store

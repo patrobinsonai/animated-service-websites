@@ -1,0 +1,220 @@
+/* Acme enquiry motion, paired with enquiry-motion.mjs. Every selector is
+   scoped to .enquiry-motion; state arrives as data attributes on .em-shell. */
+
+.enquiry-motion .em-shell {
+  --em-ink: var(--ink, #252524);
+  --em-paper: var(--paper, #faf7f0);
+  --em-accent: var(--accent, #2e4f85);
+  --em-line: var(--line, #d8d4ca);
+  --em-ease: cubic-bezier(.22, .7, .2, 1);
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: inherit;
+  container: em-shell / inline-size;
+}
+
+.enquiry-motion .em-shell[data-em-business="plumbing"] {
+  --em-wall: #f3eee5;
+  --em-grout: #e6dfd2;
+  --em-ledge: #fffdf8;
+  --em-ledge-front: #f5f1e9;
+  --em-ledge-line: #e1dacc;
+  --em-card: #fffcf6;
+  --em-chrome: #dde2e7;
+  --em-skin: #e8b994;
+  --em-skin-shade: #cf9a74;
+  --em-hair: #3a2b22;
+  --em-shirt: #f3eadb;
+  --em-brass: #d4ae5a;
+  --em-boot: #7a4c30;
+  --em-sole: #4a3124;
+}
+
+.enquiry-motion .em-shell[data-em-business="photography"] {
+  --em-accent: var(--accent, #92513d);
+  --em-wall: #e9dbc8;
+  --em-light: #f9f2e7;
+  --em-floor: #f3eadf;
+  --em-floor-line: #d9c9b4;
+  --em-print: #fffaf2;
+  --em-print-wall: #dcc4a6;
+  --em-print-floor: #ecdcc6;
+  --em-print-light: #f4e8d6;
+  --em-peg: #c9a27c;
+  --em-cam-2: #46443f;
+  --em-cam-3: #33312e;
+  --em-cam-4: #1b1b1a;
+  --em-stripe: #5f5c56;
+  --em-glass: #1d1c1b;
+  --em-vase: #bf7352;
+  --em-vase-deep: #86452f;
+  --em-petal: #fcf8ef;
+  --em-pollen: #c99a43;
+  --em-stem: #7f7c53;
+}
+
+.enquiry-motion .em-art {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 460px);
+  height: auto;
+  aspect-ratio: 360 / 260;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+/* Shared paint */
+.enquiry-motion .em-ol { stroke: var(--em-ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.enquiry-motion .em-ol-s { stroke: var(--em-ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.enquiry-motion .em-f-ink { fill: var(--em-ink); }
+.enquiry-motion .em-f-paper { fill: var(--em-paper); }
+.enquiry-motion .em-f-accent { fill: var(--em-accent); }
+.enquiry-motion .em-f-wall { fill: var(--em-wall); }
+.enquiry-motion .em-o06 { opacity: .06; }
+.enquiry-motion .em-o08 { opacity: .08; }
+.enquiry-motion .em-o10 { opacity: .1; }
+.enquiry-motion .em-o12 { opacity: .12; }
+.enquiry-motion .em-o14 { opacity: .14; }
+.enquiry-motion .em-o22 { opacity: .22; }
+.enquiry-motion .em-o30 { opacity: .3; }
+.enquiry-motion .em-border { fill: none; stroke: var(--em-line); stroke-width: 1; }
+.enquiry-motion .em-shine { fill: none; stroke: #fff; stroke-opacity: .45; stroke-width: 1.7; stroke-linecap: round; }
+
+/* Plumbing paint */
+.enquiry-motion .em-f-ledge { fill: var(--em-ledge); }
+.enquiry-motion .em-f-ledge-front { fill: var(--em-ledge-front); }
+.enquiry-motion .em-f-card { fill: var(--em-card); }
+.enquiry-motion .em-f-chrome { fill: var(--em-chrome); }
+.enquiry-motion .em-f-skin { fill: var(--em-skin); }
+.enquiry-motion .em-f-skin-shade { fill: var(--em-skin-shade); }
+.enquiry-motion .em-f-hair { fill: var(--em-hair); }
+.enquiry-motion .em-f-shirt { fill: var(--em-shirt); }
+.enquiry-motion .em-f-brass { fill: var(--em-brass); }
+.enquiry-motion .em-f-boot { fill: var(--em-boot); }
+.enquiry-motion .em-f-sole { fill: var(--em-sole); }
+.enquiry-motion .em-grout { fill: none; stroke: var(--em-grout); stroke-width: 1.4; }
+.enquiry-motion .em-ledge-line { fill: none; stroke: var(--em-ledge-line); stroke-width: 1.2; }
+.enquiry-motion .em-rule { fill: none; stroke: var(--em-ink); stroke-opacity: .14; stroke-width: 1.2; }
+.enquiry-motion .em-route { fill: none; stroke: var(--em-ink); stroke-opacity: .3; stroke-width: 1.6; stroke-dasharray: 3 4; stroke-linecap: round; stroke-linejoin: round; }
+.enquiry-motion .em-seam { fill: none; stroke: var(--em-ink); stroke-opacity: .35; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+.enquiry-motion .em-brow { fill: none; stroke: var(--em-hair); stroke-width: 1.4; stroke-linecap: round; }
+.enquiry-motion .em-mouth { fill: none; stroke: var(--em-ink); stroke-width: 1.05; stroke-linecap: round; }
+.enquiry-motion .em-ear { fill: none; stroke: var(--em-skin-shade); stroke-width: 1; stroke-linecap: round; }
+
+/* Photography paint */
+.enquiry-motion .em-f-light { fill: var(--em-light); opacity: .75; }
+.enquiry-motion .em-f-floor { fill: var(--em-floor); }
+.enquiry-motion .em-floor-line { fill: none; stroke: var(--em-floor-line); stroke-width: 1.2; }
+.enquiry-motion .em-line { fill: none; stroke: var(--em-ink); stroke-opacity: .42; stroke-width: 1.2; }
+.enquiry-motion .em-f-print { fill: var(--em-print); }
+.enquiry-motion .em-f-print-wall { fill: var(--em-print-wall); }
+.enquiry-motion .em-f-print-floor { fill: var(--em-print-floor); }
+.enquiry-motion .em-f-print-light { fill: var(--em-print-light); }
+.enquiry-motion .em-f-print-rust { fill: var(--em-accent); opacity: .55; }
+.enquiry-motion .em-print-stem { fill: none; stroke: var(--em-stem); stroke-width: 1; stroke-linecap: round; }
+.enquiry-motion .em-f-peg { fill: var(--em-peg); }
+.enquiry-motion .em-f-cam2 { fill: var(--em-cam-2); }
+.enquiry-motion .em-f-cam3 { fill: var(--em-cam-3); }
+.enquiry-motion .em-f-cam4 { fill: var(--em-cam-4); }
+.enquiry-motion .em-f-glass { fill: var(--em-glass); }
+.enquiry-motion .em-cam-edge { fill: none; stroke: var(--em-cam-2); stroke-width: 1.2; stroke-linecap: round; }
+.enquiry-motion .em-ring { fill: none; stroke: var(--em-stripe); stroke-width: 9; stroke-dasharray: 1.4 2.2; }
+.enquiry-motion .em-leg { fill: none; stroke: var(--em-ink); stroke-width: 3.2; stroke-linecap: round; }
+.enquiry-motion .em-leg-back { stroke-width: 2.6; stroke-opacity: .72; }
+.enquiry-motion .em-leg-lock { fill: none; stroke: var(--em-ink); stroke-width: 5.2; stroke-linecap: round; }
+.enquiry-motion .em-handle { fill: none; stroke: var(--em-ink); stroke-width: 2.4; stroke-linecap: round; }
+.enquiry-motion .em-f-vase { fill: var(--em-vase); }
+.enquiry-motion .em-f-vase-deep { fill: var(--em-vase-deep); }
+.enquiry-motion .em-vase-shine { fill: none; stroke: #fff; stroke-opacity: .24; stroke-width: 3; stroke-linecap: round; }
+.enquiry-motion .em-f-petal { fill: var(--em-petal); }
+.enquiry-motion .em-f-pollen { fill: var(--em-pollen); }
+.enquiry-motion .em-f-leaf { fill: var(--em-stem); }
+.enquiry-motion .em-stem { fill: none; stroke: var(--em-stem); stroke-width: 2; stroke-linecap: round; }
+.enquiry-motion .em-bracket { fill: none; stroke: var(--em-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Moving parts. An element moved by a CSS transition is never also moved by
+   a script gesture, which is why some parts are split into nested groups. */
+.enquiry-motion .em-seg,
+.enquiry-motion .em-nut,
+.enquiry-motion .em-badge,
+.enquiry-motion .em-arm,
+.enquiry-motion .em-forearm,
+.enquiry-motion .em-head,
+.enquiry-motion .em-head-pose,
+.enquiry-motion .em-print,
+.enquiry-motion .em-swing,
+.enquiry-motion .em-corner,
+.enquiry-motion .em-frame,
+.enquiry-motion .em-shutter { transform-box: view-box; }
+
+/* Plumbing: three pipe segments slot into the job card */
+.enquiry-motion .em-seg { transition: transform 380ms var(--em-ease), opacity 260ms ease; }
+.enquiry-motion .em-seg-1 { --em-dx: 0px; --em-dy: -12px; }
+.enquiry-motion .em-seg-2 { --em-dx: 12px; --em-dy: 0px; }
+.enquiry-motion .em-seg-3 { --em-dx: 0px; --em-dy: 12px; }
+.enquiry-motion .em-seg[data-em-state="pending"] { opacity: 0; transform: translate(var(--em-dx), var(--em-dy)); }
+.enquiry-motion .em-seg[data-em-state="ghost-0"] { opacity: .28; transform: translate(var(--em-dx), var(--em-dy)); }
+.enquiry-motion .em-seg[data-em-state="ghost-1"] { opacity: .52; transform: translate(calc(var(--em-dx) * .55), calc(var(--em-dy) * .55)); }
+.enquiry-motion .em-seg[data-em-state="ghost-2"] { opacity: .78; transform: translate(calc(var(--em-dx) * .2), calc(var(--em-dy) * .2)); }
+.enquiry-motion .em-nut-0 { transform-origin: 60px 128px; }
+.enquiry-motion .em-nut-1 { transform-origin: 114px 128px; }
+.enquiry-motion .em-nut-2 { transform-origin: 114px 180px; }
+.enquiry-motion .em-nut-3 { transform-origin: 172px 180px; }
+.enquiry-motion .em-arm { transform-origin: 258.6px 95px; }
+.enquiry-motion .em-forearm { transform-origin: 255.6px 122.4px; }
+.enquiry-motion .em-head,
+.enquiry-motion .em-head-pose { transform-origin: 276px 86px; }
+.enquiry-motion .em-head-pose { transition: transform 320ms var(--em-ease); }
+.enquiry-motion .em-shell[data-em-phase="error"] .em-head-pose { transform: rotate(4deg); }
+
+/* Photography: three prints develop and settle; the frame closes in */
+.enquiry-motion .em-pivot-1 { transform-origin: 48px 25.5px; }
+.enquiry-motion .em-pivot-2 { transform-origin: 102px 27px; }
+.enquiry-motion .em-pivot-3 { transform-origin: 156px 25.5px; }
+.enquiry-motion .em-print { transition: transform 440ms var(--em-ease), opacity 240ms ease; }
+.enquiry-motion .em-print[data-em-state="pending"] { opacity: 0; transform: translateY(-4px) rotate(-7deg); }
+.enquiry-motion .em-print[data-em-state^="ghost"] { transform: translateY(0px) rotate(-4deg); }
+.enquiry-motion .em-print-art { transition: opacity 320ms ease; }
+.enquiry-motion .em-print[data-em-state="ghost-0"] .em-print-art { opacity: .16; }
+.enquiry-motion .em-print[data-em-state="ghost-1"] .em-print-art { opacity: .46; }
+.enquiry-motion .em-print[data-em-state="ghost-2"] .em-print-art { opacity: .78; }
+.enquiry-motion .em-frame { transform-origin: 274px 165px; }
+.enquiry-motion .em-shutter { transform-origin: 112px 95px; }
+.enquiry-motion .em-corner { transition: transform 420ms var(--em-ease); }
+.enquiry-motion .em-corner-tl { transform: translate(calc(var(--em-frame, 12) * -1px), calc(var(--em-frame, 12) * -1px)); }
+.enquiry-motion .em-corner-tr { transform: translate(calc(var(--em-frame, 12) * 1px), calc(var(--em-frame, 12) * -1px)); }
+.enquiry-motion .em-corner-bl { transform: translate(calc(var(--em-frame, 12) * -1px), calc(var(--em-frame, 12) * 1px)); }
+.enquiry-motion .em-corner-br { transform: translate(calc(var(--em-frame, 12) * 1px), calc(var(--em-frame, 12) * 1px)); }
+.enquiry-motion .em-shell[data-em-phase="error"] .em-bracket { stroke: var(--em-ink); stroke-opacity: .42; }
+
+/* Saved badge. No transitions here, so leaving the saved phase clears it at once. */
+.enquiry-motion .em-shell[data-em-business="plumbing"] .em-badge { transform-origin: 174px 77px; }
+.enquiry-motion .em-shell[data-em-business="photography"] .em-badge { transform-origin: 322px 86px; }
+.enquiry-motion .em-badge-slot { fill: none; stroke: var(--em-ink); stroke-opacity: .3; stroke-width: 1.6; stroke-dasharray: 3 3.6; }
+.enquiry-motion .em-badge-disc { fill: var(--em-accent); opacity: 0; }
+.enquiry-motion .em-tick { fill: none; stroke: var(--em-paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.enquiry-motion .em-shell[data-em-phase="saving"] .em-badge-slot { stroke: var(--em-accent); stroke-opacity: .75; }
+.enquiry-motion .em-shell[data-em-phase="saved"] .em-badge-slot { opacity: 0; }
+.enquiry-motion .em-shell[data-em-phase="saved"] .em-badge-disc { opacity: 1; }
+.enquiry-motion .em-shell[data-em-phase="saved"] .em-tick { stroke-dashoffset: 0; }
+
+/* Compact panel (mobile, about 135px): drop fine detail, firm up lines */
+@container em-shell (max-width: 200px) {
+  .enquiry-motion .em-dt { display: none; }
+  .enquiry-motion .em-ol { stroke-width: 2.9; }
+  .enquiry-motion .em-ol-s { stroke-width: 1.8; }
+  .enquiry-motion .em-route { stroke-width: 2.4; stroke-dasharray: 4 5; }
+  .enquiry-motion .em-badge-slot { stroke-width: 2.4; }
+  .enquiry-motion .em-tick { stroke-width: 4; }
+  .enquiry-motion .em-line { stroke-width: 1.8; }
+  .enquiry-motion .em-leg { stroke-width: 4.2; }
+  .enquiry-motion .em-leg-back { stroke-width: 3.4; }
+  .enquiry-motion .em-stem { stroke-width: 2.8; }
+  .enquiry-motion .em-bracket { stroke-width: 3.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-motion .em-shell * { transition: none !important; }
+}
