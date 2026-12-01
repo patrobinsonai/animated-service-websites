@@ -59,4 +59,4 @@ Tests cover valid and invalid details, durable saves, concurrent retries, recove
 
 I directed the websites, customer journeys and visual presentation, developed the form and server integration, and reviewed the result in the browser. AI assistance supported implementation and animation. I take responsibility for scope, testing and delivery.
 
-[View my Upwork profile](https://www.upwork.com/freelancers/~016f60ebc0752c6858)
+[View my work at pats.design](https://pats.design)
